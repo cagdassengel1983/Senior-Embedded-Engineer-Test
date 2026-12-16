@@ -1,0 +1,33 @@
+# Build outputs & binaries
+build/
+*.o
+*.d
+*.a
+*.so
+*.dylib
+*.out
+*.exe
+
+# Debug symbols (macOS Clang/LLDB)
+*.dSYM/
+
+# Coverage & profiling
+*.gcno
+*.gcda
+*.gcov
+gmon.out
+
+# clangd cache & generated compilation databases
+.cache/
+compile_commands.json
+
+# Editor & IDE configs
+.vscode/
+.idea/
+.vs/
+*.swp
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
