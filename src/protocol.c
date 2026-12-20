@@ -33,6 +33,8 @@ bool proto_parser_feed(proto_parser_t *parser, uint8_t byte, proto_frame_t *out_
         case PARSE_SOF2:
             if (byte == PROTO_SOF2) {
                 parser->state = PARSE_CMD;
+            } else if (byte == PROTO_SOF1) {
+                parser->state = PARSE_SOF2;
             } else {
                 parser->state = PARSE_SOF1;
             }
@@ -44,6 +46,12 @@ bool proto_parser_feed(proto_parser_t *parser, uint8_t byte, proto_frame_t *out_
             break;
 
         case PARSE_LEN:
+            if(byte > PROTO_MAX_PAYLOAD)
+            {
+                parser->state = PARSE_SOF1;
+                break;
+            }
+
             parser->frame.len = byte;
             parser->payload_idx = 0U;
             parser->state = (byte == 0U) ? PARSE_CRC : PARSE_PAYLOAD;
@@ -103,7 +111,7 @@ size_t proto_encode(const proto_frame_t *frame, uint8_t *out_buf, size_t out_cap
 }
 
 int16_t proto_decode_i16_be(const uint8_t *buf) {
-    return (int16_t)(((uint16_t)buf[1] << 8U) | (uint16_t)buf[0]);
+    return (int16_t)(((uint16_t)buf[0] << 8U) | (uint16_t)buf[1]);
 }
 
 void proto_encode_i16_be(int16_t val, uint8_t *buf) {
